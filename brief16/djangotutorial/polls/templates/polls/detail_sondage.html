@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-screen bg-white py-10">
+  <div class="container mx-auto px-4">
+    <h1 class="text-3xl font-bold text-center mb-8">Sondage : {{ sondage.titre }}</h1>
+
+    {% if questions %}
+      <div class="space-y-6">
+        {% for question in questions %}
+          <div class="bg-gray-100 p-6 rounded-2xl shadow">
+            <h2 class="text-xl font-semibold">{{ question.question_text }}</h2>
+            <ul class="mt-4 list-disc list-inside">
+              {% for choix in question.choix_set.all %}
+                <li>{{ choix.choix_text }} ({{ choix.votes }} votes)</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-center text-gray-500">Aucune question pour ce sondage.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="min-h-screen bg-gray-100 py-10 flex flex-col items-center">
+  <h1 class="text-3xl font-bold text-center mb-8">Liste des Sondages</h1>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl w-full px-4 mx-auto">
+    {% for sondage in sondages %}
+      <a href="{% url 'polls:detail_sondage' sondage.id %}"
+         class="block p-6 bg-white rounded-2xl shadow-md hover:shadow-lg hover:bg-green-50 transition text-center">
+        <h2 class="text-xl font-semibold">{{ sondage.titre }}</h2>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
